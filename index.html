@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>رسالة خاصة</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg,#1f1c2c,#928dab);
+    font-family: Arial;
+    text-align: center;
+    color: white;
+}
+
+.container {
+    margin-top: 120px;
+    background: rgba(255,255,255,0.1);
+    padding: 40px;
+    border-radius: 20px;
+    display: inline-block;
+    backdrop-filter: blur(10px);
+}
+
+input {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    margin-top: 15px;
+    width: 200px;
+}
+
+button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    margin-top: 15px;
+    cursor: pointer;
+    background: #ff4b7d;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff1f5a;
+}
+
+#error {
+    color: #ff4444;
+    margin-top: 10px;
+}
+
+#message {
+    display: none;
+    margin-top: 25px;
+    font-size: 20px;
+    line-height: 1.8;
+    animation: fadeIn 2s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🔒 ادخل الباسورد</h2>
+
+    <input type="password" id="password" placeholder="اكتب الباسورد هنا">
+    <br>
+    <button onclick="checkPassword()">دخول</button>
+
+    <div id="error"></div>
+
+    <div id="message">
+        💌 <br><br>
+        انا بحبك اوي يا روان ❤️ <br><br>
+        وبجد نفسي نرجع زي الاول واحسن كمان. <br><br>
+        عمري ما هزعلك ابدا، واوعدك هتعيشي اجمل ايام حياتك. <br><br>
+        ياريت بعد ما تشوفي الرسالة دي تردي عليا بكلمة انا مستنيها منك اوي 💞
+    </div>
+</div>
+
+<script>
+function checkPassword() {
+    var pass = document.getElementById("password").value;
+    var correctPassword = "1234"; // غير الباسورد هنا
+
+    if (pass === correctPassword) {
+        document.getElementById("message").style.display = "block";
+        document.getElementById("error").innerText = "";
+    } else {
+        document.getElementById("error").innerText = "❌ الباسورد غلط";
+    }
+}
+</script>
+
+</body>
+</html>
